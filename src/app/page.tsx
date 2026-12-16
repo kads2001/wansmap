@@ -63,20 +63,9 @@ export default function HomePage() {
       {/* Top Editorial Bar */}
       <header className="border-b border-slate-200 px-6 sm:px-10 lg:px-16 py-5 flex items-center justify-between">
         <KadsLogo />
-        <div className="flex items-center gap-6">
-          <span className="hidden md:inline-block font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500">
-            Analytics · SEO · Core Web Vitals
-          </span>
-          <button
-            type="button"
-            onClick={handleOneClickLogin}
-            disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0F172A] hover:bg-blue-600 text-white px-4 py-2 text-xs font-semibold transition-colors disabled:opacity-60 cursor-pointer"
-          >
-            {submitting ? "Opening..." : "Open Dashboard"}
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
+        <span className="hidden sm:inline-block font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500">
+          Client Analytics &amp; SEO Portal
+        </span>
       </header>
 
       {/* Main Awwwards Swiss Editorial Grid */}
@@ -86,15 +75,15 @@ export default function HomePage() {
           <div className="space-y-6 max-w-2xl">
             <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500">
               <span className="inline-block h-2 w-2 bg-emerald-500" />
-              KADS Digital Solutions — Client Suite
+              KADS Digital Solutions
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-[-0.04em] leading-[0.98] text-slate-900">
-              <span className="text-blue-600">Precision</span> web analytics &amp; technical SEO.
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.04em] leading-[1.0] text-slate-900">
+              <span className="text-blue-600">Clear</span> website growth, speed &amp; SEO reporting.
             </h1>
 
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
-              Monitor live visitor telemetry, lead conversions, Google Search Console, GA4, and per-page Lighthouse speed in one clean workspace.
+              View live website visitors, lead enquiries, Google search performance, and page speed health inside one clean client workspace.
             </p>
 
             {error && (
@@ -103,20 +92,16 @@ export default function HomePage() {
               </div>
             )}
 
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <div className="pt-2">
               <button
                 type="button"
                 onClick={handleOneClickLogin}
                 disabled={submitting}
                 className="inline-flex items-center gap-3 rounded-lg bg-blue-600 hover:bg-[#0F172A] text-white font-semibold px-7 py-4 text-sm transition-colors disabled:opacity-60 cursor-pointer"
               >
-                {submitting ? "Opening Workspace..." : "Enter Workspace"}
+                {submitting ? "Opening Workspace..." : "Open Client Workspace"}
                 <ArrowUpRight className="h-4 w-4" />
               </button>
-
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500">
-                1-Click Instant Access
-              </span>
             </div>
           </div>
 
@@ -125,30 +110,30 @@ export default function HomePage() {
             <div>
               <div className="font-mono text-[11px] text-blue-600 font-semibold">01 /</div>
               <div className="font-display text-sm font-bold text-slate-900 mt-1">
-                Live Telemetry
+                Visitor &amp; Lead Growth
               </div>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                Real-time visitors, scroll depth &amp; lead funnels.
+                Live traffic, page engagement &amp; enquiry conversions.
               </p>
             </div>
 
             <div>
               <div className="font-mono text-[11px] text-emerald-600 font-semibold">02 /</div>
               <div className="font-display text-sm font-bold text-slate-900 mt-1">
-                Google Sync
+                Google Search &amp; GA4
               </div>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                Official Search Console &amp; GA4 Data API.
+                Search clicks, keyword rankings &amp; audience insights.
               </p>
             </div>
 
             <div>
               <div className="font-mono text-[11px] text-amber-600 font-semibold">03 /</div>
               <div className="font-display text-sm font-bold text-slate-900 mt-1">
-                Speed &amp; Fixes
+                Speed &amp; SEO Health
               </div>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                1-click all-pages Lighthouse &amp; SEO audits.
+                PageSpeed scores, Core Web Vitals &amp; PDF reports.
               </p>
             </div>
           </div>
@@ -156,33 +141,28 @@ export default function HomePage() {
 
         {/* Right Full-Height Visual Showcase */}
         <div className="lg:col-span-5 p-6 sm:p-10 lg:p-12 bg-[#F8FAFC] flex flex-col justify-between gap-6">
-          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
-            <span>Visual Preview</span>
-            <span>2026 Edition</span>
-          </div>
-
-          <div className="rounded-xl overflow-hidden border border-slate-200 bg-white">
+          <div className="rounded-xl overflow-hidden border border-slate-200 bg-white my-auto">
             <div className="aspect-[16/11] w-full overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/awwwards-hero.jpg"
-                alt="KADS Digital Analytics & SEO Platform"
+                alt="KADS Digital Client Analytics & SEO Suite"
                 className="h-full w-full object-cover object-center"
               />
             </div>
             <div className="p-4 border-t border-slate-200 flex items-center justify-between">
               <span className="font-display text-xs font-bold text-slate-900">
-                Multi-Client Command Center
+                KADS Digital Client Portal
               </span>
               <span className="font-mono text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
-                Live Ready
+                Live
               </span>
             </div>
           </div>
 
           <div className="flex items-center justify-between font-mono text-[11px] text-slate-500 border-t border-slate-200 pt-4">
-            <span>© {new Date().getFullYear()} KADS Digital</span>
-            <span>Privacy-First · SSRF/CSP Hardened</span>
+            <span>© {new Date().getFullYear()} KADS Digital Solutions</span>
+            <span>Client Reporting Suite</span>
           </div>
         </div>
       </main>

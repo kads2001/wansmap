@@ -132,7 +132,7 @@ export function AppShell({
             <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
             <Radio className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
             <div className="text-[11px] text-emerald-800 font-semibold">
-              Telemetry Collector Active
+              Live Analytics Active
             </div>
           </div>
 
