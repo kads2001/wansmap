@@ -153,6 +153,7 @@ CREATE TABLE IF NOT EXISTS seo_issues (
 CREATE TABLE IF NOT EXISTS pagespeed_reports (
   id TEXT PRIMARY KEY,
   website_id TEXT NOT NULL REFERENCES websites(id) ON DELETE CASCADE,
+  page_path TEXT NOT NULL DEFAULT '/',
   strategy TEXT NOT NULL CHECK (strategy IN ('mobile', 'desktop')),
   performance_score INTEGER,
   seo_score INTEGER,
@@ -240,6 +241,16 @@ CREATE TABLE IF NOT EXISTS reports (
   date_to TEXT NOT NULL,
   summary_json TEXT NOT NULL,
   created_by TEXT REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- 16. Password Resets
+CREATE TABLE IF NOT EXISTS password_resets (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  token_hash TEXT NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL,
+  used_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

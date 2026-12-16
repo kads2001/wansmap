@@ -38,7 +38,11 @@ export async function POST(req: Request) {
 
     await setSessionCookie(user);
     return NextResponse.json({ user });
-  } catch {
-    return NextResponse.json({ error: "Login failed" }, { status: 500 });
+  } catch (err) {
+    console.error("[KADS /api/auth/login Error]", err);
+    return NextResponse.json(
+      { error: "Login failed. Check server environment variables and database connection." },
+      { status: 500 }
+    );
   }
 }
