@@ -1,14 +1,11 @@
 import crypto from "node:crypto";
 
 function getRawSecret(): string {
-  const secret = process.env.ENCRYPTION_SECRET || process.env.AUTH_SECRET;
-  if (!secret) {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error("ENCRYPTION_SECRET or AUTH_SECRET must be set in production");
-    }
-    return "kads-digital-dev-encryption-key-change-in-prod";
-  }
-  return secret;
+  return (
+    process.env.ENCRYPTION_SECRET ||
+    process.env.AUTH_SECRET ||
+    "kads-digital-dev-encryption-key-change-in-prod"
+  );
 }
 
 function getAesKey(): Buffer {

@@ -2,21 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Lock } from "lucide-react";
+import { ArrowRight, LayoutDashboard } from "lucide-react";
 import { KadsLogo } from "@/components/KadsLogo";
 
 export default function HomePage() {
   const router = useRouter();
   const [checking, setChecking] = useState(true);
-  const [initialized, setInitialized] = useState(true);
-  const [mode, setMode] = useState<"login" | "register" | "forgot">("login");
-
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [resetCode, setResetCode] = useState("");
-  const [resetSent, setResetSent] = useState(false);
-  const [infoMsg, setInfoMsg] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -26,76 +17,29 @@ export default function HomePage() {
       .then((data) => {
         if (data.user) {
           router.replace("/dashboard");
-          return;
         }
-        setInitialized(Boolean(data.initialized));
-        if (!data.initialized) setMode("register");
+      })
+      .catch(() => {
+        // ignore initial check error
       })
       .finally(() => setChecking(false));
   }, [router]);
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function handleOneClickLogin() {
     setError("");
-    setInfoMsg("");
     setSubmitting(true);
     try {
-      if (mode === "forgot") {
-        if (!resetSent) {
-          const res = await fetch("/api/auth/forgot-password", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email }),
-          });
-          const data = await res.json();
-          if (!res.ok) {
-            setError(data.error || "Could not send reset code.");
-            return;
-          }
-          setResetSent(true);
-          setInfoMsg(
-            data.devResetCode
-              ? `Reset code (local dev): ${data.devResetCode}`
-              : data.message
-          );
-          return;
-        }
-
-        const res = await fetch("/api/auth/reset-password", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email,
-            code: resetCode,
-            newPassword: password,
-          }),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          setError(data.error || "Password reset failed.");
-          return;
-        }
-        router.replace("/dashboard");
-        return;
-      }
-
-      const endpoint =
-        mode === "login" ? "/api/auth/login" : "/api/auth/register";
-      const payload =
-        mode === "login" ? { email, password } : { name, email, password };
-      const res = await fetch(endpoint, {
+      const res = await fetch("/api/auth/login", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Authentication failed");
+        setError(data.error || "Could not enter workspace");
         return;
       }
       router.replace("/dashboard");
     } catch {
-      setError("Network error while authenticating.");
+      setError("Network error while opening workspace.");
     } finally {
       setSubmitting(false);
     }
@@ -103,11 +47,11 @@ export default function HomePage() {
 
   if (checking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#060B16] text-white">
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] text-slate-900">
         <div className="flex items-center gap-3">
-          <div className="h-2 w-2 rounded-full bg-blue-500 animate-ping" />
-          <p className="text-xs tracking-wider uppercase text-slate-400">
-            Initializing KADS Digital
+          <div className="h-2 w-2 rounded-full bg-blue-600 animate-ping" />
+          <p className="text-xs font-mono tracking-wider uppercase text-slate-500">
+            Loading KADS Digital
           </p>
         </div>
       </div>
@@ -154,37 +98,23 @@ export default function HomePage() {
 
         <div className="flex items-center justify-between font-mono text-[11px] text-slate-500 border-t border-slate-200 pt-5">
           <span>© {new Date().getFullYear()} KADS Digital Solutions</span>
-          <span>OAuth2 · Privacy-First</span>
+          <span>Analytics · SEO · PageSpeed</span>
         </div>
       </div>
 
-      {/* Right Auth Card — Flat Crisp Border, Zero Shadow */}
+      {/* Right 1-Click Access Card */}
       <div className="lg:col-span-5 flex items-center justify-center p-6 sm:p-10 lg:p-14 kads-grid-bg">
         <div className="w-full max-w-[420px] bg-white rounded-xl border border-slate-200 p-8 sm:p-9">
           <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-600 mb-3">
-            <Lock className="h-3 w-3" />
-            {mode === "register"
-              ? "Initial Agency Setup"
-              : mode === "forgot"
-              ? "Account Recovery"
-              : "Workspace Access"}
+            <LayoutDashboard className="h-3.5 w-3.5" />
+            Instant Access
           </div>
 
           <h2 className="text-2xl font-semibold text-slate-900 tracking-tight">
-            {mode === "register"
-              ? "Create Agency Admin"
-              : mode === "forgot"
-              ? "Reset your password"
-              : "Sign in to KADS Digital"}
+            KADS Digital Workspace
           </h2>
           <p className="text-sm text-slate-500 mt-1.5">
-            {mode === "register"
-              ? "Configure your primary administrator account to begin."
-              : mode === "forgot"
-              ? resetSent
-                ? "Enter the 6-digit reset code and choose a new password."
-                : "Enter your work email to receive a 6-digit reset code."
-              : "Access your agency dashboard, client sites, and SEO reports."}
+            Open your agency dashboard, client websites, SEO audits, and PageSpeed reports in one click.
           </p>
 
           {error && (
@@ -193,134 +123,15 @@ export default function HomePage() {
             </div>
           )}
 
-          {infoMsg && (
-            <div className="mt-5 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-semibold text-emerald-800">
-              {infoMsg}
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            {mode === "register" && (
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Adesh Sharma"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
-                />
-              </div>
-            )}
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                Work Email
-              </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@kadsdigital.com"
-                className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
-              />
-            </div>
-
-            {mode === "forgot" && resetSent && (
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  6-Digit Reset Code
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={resetCode}
-                  onChange={(e) => setResetCode(e.target.value)}
-                  placeholder="123456"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
-                />
-              </div>
-            )}
-
-            {(mode !== "forgot" || resetSent) && (
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-semibold text-slate-700">
-                    {mode === "forgot" ? "New Password" : "Password"}
-                  </label>
-                  {mode === "login" && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setError("");
-                        setInfoMsg("");
-                        setResetSent(false);
-                        setResetCode("");
-                        setPassword("");
-                        setMode("forgot");
-                      }}
-                      className="text-xs font-medium text-blue-600 hover:underline cursor-pointer"
-                    >
-                      Forgot password?
-                    </button>
-                  )}
-                </div>
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Minimum 8 characters"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
-                />
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 text-sm transition-colors disabled:opacity-60 cursor-pointer"
-            >
-              {submitting
-                ? "Please wait..."
-                : mode === "register"
-                ? "Initialize Platform"
-                : mode === "forgot"
-                ? resetSent
-                  ? "Reset Password & Sign In"
-                  : "Send Reset Code"
-                : "Sign In to Workspace"}
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </form>
-
-          {mode === "forgot" && (
-            <button
-              type="button"
-              onClick={() => {
-                setError("");
-                setInfoMsg("");
-                setResetSent(false);
-                setResetCode("");
-                setPassword("");
-                setMode("login");
-              }}
-              className="mt-4 w-full text-center text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
-            >
-              ← Back to Sign In
-            </button>
-          )}
-
-          {initialized && mode === "login" && (
-            <p className="mt-6 text-center text-xs text-slate-400">
-              Role-based access managed by KADS Digital administrators.
-            </p>
-          )}
+          <button
+            type="button"
+            onClick={handleOneClickLogin}
+            disabled={submitting}
+            className="w-full mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 text-sm transition-colors disabled:opacity-60 cursor-pointer"
+          >
+            {submitting ? "Opening Workspace..." : "Click to Login & Open Dashboard"}
+            <ArrowRight className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </div>

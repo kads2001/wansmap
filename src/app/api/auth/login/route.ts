@@ -1,47 +1,54 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
-import { authenticateUser, setSessionCookie } from "@/lib/auth";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { hashPassword, setSessionCookie, type SessionUser, type UserRole } from "@/lib/auth";
+import { generateId } from "@/lib/crypto";
+import { getDb } from "@/lib/db";
 
-const loginSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(1),
-});
-
-export async function POST(req: Request) {
-  const ip = getClientIp(req);
-  const rl = checkRateLimit(`auth:login:${ip}`, 10, 15 * 60_000);
-  if (!rl.allowed) {
-    return NextResponse.json(
-      { error: "Too many login attempts. Please try again shortly." },
-      { status: 429 }
-    );
-  }
-
+export async function POST() {
   try {
-    const body = await req.json();
-    const parsed = loginSchema.safeParse(body);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Please provide a valid email and password." },
-        { status: 400 }
-      );
-    }
+    const db = getDb();
+    let user = await db.queryOne<{
+      id: string;
+      email: string;
+      name: string;
+      role: UserRole;
+      client_id: string | null;
+    }>(
+      "SELECT id, email, name, role, client_id FROM users ORDER BY created_at ASC LIMIT 1"
+    );
 
-    const user = await authenticateUser(parsed.data.email, parsed.data.password);
     if (!user) {
-      return NextResponse.json(
-        { error: "Invalid email or password." },
-        { status: 401 }
+      const id = generateId("usr");
+      const email = "adeshyadavkads@gmail.com";
+      const name = "Adesh";
+      const passwordHash = await hashPassword("kads-quick-access");
+      await db.execute(
+        `INSERT INTO users (id, email, name, password_hash, role, client_id)
+         VALUES ($1, $2, $3, $4, 'agency_admin', NULL)`,
+        [id, email, name, passwordHash]
       );
+      user = {
+        id,
+        email,
+        name,
+        role: "agency_admin",
+        client_id: null,
+      };
     }
 
-    await setSessionCookie(user);
-    return NextResponse.json({ user });
+    const sessionUser: SessionUser = {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      role: user.role,
+      client_id: user.client_id,
+    };
+
+    await setSessionCookie(sessionUser);
+    return NextResponse.json({ user: sessionUser });
   } catch (err) {
     console.error("[KADS /api/auth/login Error]", err);
     return NextResponse.json(
-      { error: "Login failed. Check server environment variables and database connection." },
+      { error: "Could not enter workspace. Check database configuration." },
       { status: 500 }
     );
   }
