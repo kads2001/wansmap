@@ -330,7 +330,9 @@ export function getDb(): DbAdapter {
     DatabaseSync: new (path: string) => SqliteDatabase;
   };
   const { DatabaseSync } = sqliteMod;
-  const dataDir = path.join(process.cwd(), ".data");
+  const dataDir = process.env.VERCEL
+    ? path.join("/tmp", "kads-data")
+    : path.join(process.cwd(), ".data");
   if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
   }
