@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acme Dental Clinic — Cosmetic & Family Dentistry</title>
+  <meta name="description" content="Acme Dental Clinic provides modern cosmetic, implant, and family dentistry services. Book your consultation online today." />
+  <link rel="canonical" href="http://localhost:3000/test-site.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Acme Dental Clinic",
+    "url": "http://localhost:3000/test-site.html"
+  }
+  </script>
+</head>
+<body style="font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 32px;">
+  <section data-track-section="hero">
+    <h1>Modern Family &amp; Cosmetic Dentistry</h1>
+    <p>Trusted dental care with transparent pricing, gentle clinicians, and same-week appointments for your whole family.</p>
+    <button id="hero-cta" data-track-cta="true" data-track-appointment="true">Book an Appointment</button>
+  </section>
+
+  <section data-track-section="services" style="margin-top: 48px;">
+    <h2>Our Dental Services</h2>
+    <p>We offer preventive cleanings, porcelain veneers, dental implants, and clear aligner orthodontics tailored to each patient.</p>
+    <a href="tel:+15550199" data-track-label="Call Clinic">Call +1 555-0199</a> |
+    <a href="https://wa.me/15550199" data-track-whatsapp="true">WhatsApp Us</a> |
+    <a href="mailto:care@acmedental.example">Email Clinic</a>
+  </section>
+
+  <section data-track-section="contact" style="margin-top: 48px;">
+    <h2>Request a Consultation</h2>
+    <form id="lead-contact-form" data-kads-form-success="true" onsubmit="event.preventDefault(); document.getElementById('status').textContent='Submitted!';">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <button type="submit">Send Enquiry</button>
+    </form>
+    <p id="status"></p>
+  </section>
+
+  <script>
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var siteId = params.get("siteId");
+      if (siteId) {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "/tracker.js";
+        s.setAttribute("data-site-id", siteId);
+        document.head.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>
