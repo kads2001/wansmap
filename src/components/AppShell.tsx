@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { KadsLogo } from "./KadsLogo";
+import { KadsLoader } from "./KadsLoader";
 
 export interface AuthUser {
   id: string;
@@ -54,16 +55,7 @@ export function AppShell({
   }
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F4F6FA]">
-        <div className="flex flex-col items-center gap-3">
-          <KadsLogo compact />
-          <p className="text-xs font-medium text-slate-500 tracking-wide">
-            Loading workspace...
-          </p>
-        </div>
-      </div>
-    );
+    return <KadsLoader fullScreen label="Loading workspace" />;
   }
 
   if (!user) return null;

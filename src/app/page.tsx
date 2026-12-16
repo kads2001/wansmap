@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { KadsLogo } from "@/components/KadsLogo";
+import { KadsLoader } from "@/components/KadsLoader";
 
 export default function HomePage() {
   const router = useRouter();
@@ -46,16 +47,7 @@ export default function HomePage() {
   }
 
   if (checking) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] text-slate-900">
-        <div className="flex items-center gap-3">
-          <div className="h-2 w-2 bg-blue-600 animate-ping" />
-          <p className="text-xs font-mono tracking-widest uppercase text-slate-500">
-            Loading KADS Digital
-          </p>
-        </div>
-      </div>
-    );
+    return <KadsLoader fullScreen label="Loading KADS Digital" />;
   }
 
   return (

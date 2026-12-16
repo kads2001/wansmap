@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { SiteAvatar } from "@/components/SiteAvatar";
+import { KadsLoader } from "@/components/KadsLoader";
 
 interface OverviewData {
   hasWebsites: boolean;
@@ -201,14 +202,7 @@ export default function DashboardOverviewPage() {
           )}
 
           {loading ? (
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-              {Array.from({ length: 10 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-24 rounded-xl bg-white border border-slate-200 animate-pulse"
-                />
-              ))}
-            </div>
+            <KadsLoader label="Loading client analytics" />
           ) : data && !data.hasWebsites ? (
             <div className="rounded-2xl kads-card p-10 sm:p-14 text-center">
               <div className="mx-auto mb-5 w-52 h-40 rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-50">

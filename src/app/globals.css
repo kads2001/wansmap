@@ -49,3 +49,44 @@ code, pre, .font-mono {
   border-color: #94a3b8;
   transform: translateY(-1px);
 }
+
+/* Bespoke Awwwards flat animated loader keyframes */
+@keyframes kads-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes kads-eq {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-kads-slide {
+  animation: kads-slide 1.25s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.animate-kads-eq-1 {
+  animation: kads-eq 0.9s ease-in-out infinite;
+}
+.animate-kads-eq-2 {
+  animation: kads-eq 0.9s ease-in-out 0.15s infinite;
+}
+.animate-kads-eq-3 {
+  animation: kads-eq 0.9s ease-in-out 0.3s infinite;
+}
+.animate-kads-eq-4 {
+  animation: kads-eq 0.9s ease-in-out 0.45s infinite;
+}
